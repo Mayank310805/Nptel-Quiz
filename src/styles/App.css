@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&family=Space+Grotesk:wght@500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  button,
+  select,
+  input {
+    font: inherit;
+  }
+
+  ::selection {
+    background: #16a085;
+    color: white;
+  }
+}
+
+@layer components {
+  .quiz-card {
+    @apply rounded-[1.75rem] border border-white/60 bg-white/85 p-5 shadow-xl backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-glow dark:border-white/10 dark:bg-slate-900/80 dark:ring-1 dark:ring-white/5;
+  }
+
+  .icon-badge {
+    @apply grid h-12 w-12 place-items-center rounded-2xl text-xl text-white shadow-lg;
+  }
+
+  .card-title {
+    @apply mt-5 font-display text-2xl font-black text-slate-950 dark:text-white;
+  }
+
+  .card-copy {
+    @apply mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300;
+  }
+
+  .field {
+    @apply mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900 outline-none ring-lagoon-500 transition focus:ring-4 dark:border-white/10 dark:bg-slate-950/80 dark:text-white;
+  }
+
+  .primary-button {
+    @apply inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-lagoon-500 via-lagoon-600 to-civic-700 px-5 py-3 font-black text-white shadow-lg shadow-lagoon-900/20 transition hover:-translate-y-0.5 hover:shadow-glow focus:outline-none focus:ring-4 focus:ring-lagoon-300 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .secondary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 font-black text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-lagoon-300 hover:text-lagoon-700 focus:outline-none focus:ring-4 focus:ring-lagoon-200 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-lagoon-500 dark:hover:text-lagoon-100;
+  }
+
+  .secondary-active {
+    @apply border-lagoon-500 bg-lagoon-50 text-lagoon-700 dark:bg-lagoon-500/20 dark:text-lagoon-100;
+  }
+
+  .danger-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-ember-500 to-red-600 px-5 py-3 font-black text-white shadow-lg transition hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-orange-200;
+  }
+
+  .week-chip span {
+    @apply block cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2 text-center text-sm font-black text-slate-600 transition hover:border-lagoon-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300;
+  }
+
+  .week-chip-on {
+    @apply !border-lagoon-500 !bg-lagoon-600 !text-white shadow-md;
+  }
+
+  .icon-button {
+    @apply grid h-11 w-11 place-items-center rounded-2xl border border-slate-200 bg-slate-50 text-slate-600 transition hover:-translate-y-0.5 hover:border-lagoon-400 hover:text-lagoon-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300;
+  }
+
+  .is-active-orange {
+    @apply !border-ember-500 !bg-orange-50 !text-ember-600 dark:!bg-orange-500/20;
+  }
+
+  .is-active-blue {
+    @apply !border-civic-500 !bg-blue-50 !text-civic-700 dark:!bg-blue-500/20 dark:!text-blue-200;
+  }
+
+  .option-card {
+    @apply flex min-h-20 items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-left font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-lagoon-400 hover:bg-lagoon-50 focus:outline-none focus:ring-4 focus:ring-lagoon-200 dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-200 dark:hover:bg-lagoon-500/10;
+  }
+
+  .option-selected {
+    @apply !border-lagoon-500 !bg-lagoon-50 text-lagoon-800 ring-4 ring-lagoon-100 dark:!bg-lagoon-500/15 dark:text-lagoon-100 dark:ring-lagoon-500/20;
+  }
+
+  .option-key {
+    @apply grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-slate-900 text-sm font-black text-white dark:bg-white dark:text-slate-950;
+  }
+
+  .question-dot {
+    @apply grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-sm font-black text-slate-500 transition hover:border-lagoon-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300;
+  }
+
+  .question-dot-current {
+    @apply !border-civic-500 ring-4 ring-blue-100 dark:ring-blue-500/20;
+  }
+
+  .question-dot-answered {
+    @apply !bg-lagoon-600 !text-white;
+  }
+
+  .question-dot-review {
+    @apply !border-ember-500 ring-4 ring-orange-100 dark:ring-orange-500/20;
+  }
+
+  .status-pill {
+    @apply inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-black;
+  }
+
+  .status-pill.correct {
+    @apply bg-lagoon-100 text-lagoon-700 dark:bg-lagoon-500/20 dark:text-lagoon-100;
+  }
+
+  .status-pill.incorrect {
+    @apply bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-100;
+  }
+
+  .status-pill.unanswered {
+    @apply bg-orange-100 text-ember-600 dark:bg-orange-500/20 dark:text-orange-100;
+  }
+
+  .review-option {
+    @apply flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200;
+  }
+
+  .review-correct {
+    @apply !border-lagoon-500 !bg-lagoon-50 !text-lagoon-800 dark:!bg-lagoon-500/15 dark:!text-lagoon-100;
+  }
+
+  .review-wrong {
+    @apply !border-red-500 !bg-red-50 !text-red-800 dark:!bg-red-500/15 dark:!text-red-100;
+  }
+
+  .timer-pill {
+    @apply rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-black text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-lagoon-400 hover:text-lagoon-700 focus:outline-none focus:ring-4 focus:ring-lagoon-200 dark:border-white/10 dark:bg-slate-950/80 dark:text-slate-200;
+  }
+
+  .timer-pill-active {
+    @apply !border-lagoon-400 !bg-lagoon-600 !text-white shadow-lg shadow-lagoon-900/30;
+  }
+
+  .week-tab {
+    @apply rounded-2xl border border-white/10 bg-white/10 px-4 py-3 font-black text-slate-300 transition hover:-translate-y-0.5 hover:border-lagoon-400 hover:bg-lagoon-500/15 hover:text-white;
+  }
+
+  .week-tab-active {
+    @apply !border-lagoon-400 !bg-lagoon-500 !text-white shadow-lg shadow-slate-950/40;
+  }
+
+  .learn-card {
+    @apply rounded-[1.5rem] border border-white/10 bg-white/10 p-5 shadow-xl shadow-slate-950/20 backdrop-blur;
+  }
+
+  .learn-option {
+    @apply flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-950/50 p-3 font-semibold text-slate-300;
+  }
+
+  .learn-option-correct {
+    @apply !border-lagoon-400 !bg-lagoon-500/15 !text-lagoon-50 ring-2 ring-lagoon-400/20;
+  }
+}
+
+@media print {
+  body {
+    background: #fff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-area {
+    padding: 0 !important;
+  }
+
+  .print-area * {
+    box-shadow: none !important;
+  }
+}
